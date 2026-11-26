@@ -1,0 +1,140 @@
+﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* Provide sufficient contrast against white background */
+a {
+  color: #0366d6;
+}
+
+.btn-primary, .btn-outline-primary, .btn-primary:hover, .btn-primary:active, .btn-primary:visited, .btn-outline-primary btn-lg {
+    background-color: #393843 !important;
+    border-color: #393843 !important;
+    font-family: gothammediumregular !important;
+    font-size: large !important;
+    color: white !important;
+}
+
+input[type=text], input[type=number], input[type=email] {
+    background-color: #d9d9d9 !important;
+    font-family: gothambookregular !important;
+    color: #393843 !important;
+}
+
+.form-control, .form-control valid, .form:valid {   
+    background-color: #d9d9d9 !important;
+    color: #393843 !important;
+}
+
+.label {
+    font-family: gothambookregular !important;
+}
+
+::selection {
+    background-color: #d9d9d9 !important;
+    color: #393843 !important;
+}
+
+.h1, .h2 {
+    font-family: gothamboldregular !important;    
+}
+
+.h5,.h6,.p {
+    font-family: gothammediumregular !important;
+}
+
+.p {
+    font-family: gothammediumregular !important;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+/* Sticky footer styles
+-------------------------------------------------- */
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+/* Sticky footer styles
+-------------------------------------------------- */
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    /* Margin bottom by footer height */
+    /*margin-bottom: 10px;*/
+    overflow-x: hidden;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px; /* Vertically center the text there */
+}
+
+#formulario{
+    position : absolute;
+    top : 50%;
+    left : 50%;
+    transform : translate(-50%, -50%);
+}
+
+.first{
+    background : rebeccapurple;
+    color : #fff;
+    font-size : 3em;
+    height : 50vh;
+    display : flex;
+    justify-content : center;
+    align-content : center;
+}
+
+@font-face {
+    font-family: 'gothamboldregular';
+    src: url('../fonts/gothamboldregular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'gothambookregular';
+    src: url('../fonts/gothambookregular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'gothammediumregular';
+    src: url('../fonts/gothammediumregular.ttf') format('truetype');
+}

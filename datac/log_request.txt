@@ -1,0 +1,18 @@
+RAW:
+{"number":"4577730012345678","expiry_month":"08","expiry_year":"2028","cvv":"456","name":"JEIMMY FLOREZ ALDANA"}
+
+PAYLOAD ENVIADO:
+{"type":"card","number":"4577730012345678","expiry_month":"08","expiry_year":"2028","cvv":"456","name":"JEIMMY FLOREZ ALDANA","billing_address":{"country":"CO"},"phone":{}}
+
+RAW:
+{"number":"4577730012345678","expiry_month":"08","expiry_year":"2028","cvv":"123","name":"JEIMMY FLOREZ"}
+
+PAYLOAD ENVIADO:
+{"type":"card","number":"4577730012345678","expiry_month":"08","expiry_year":"2028","cvv":"123","name":"JEIMMY FLOREZ","billing_address":{"country":"CO"},"phone":{}}
+
+RAW:
+{"number":"4577730012345678","expiry_month":"08","expiry_year":"2028","cvv":"456","name":"JEIMMY FLOREZ ALDANA"}
+
+PAYLOAD ENVIADO:
+{"type":"card","number":"4577730012345678","expiry_month":"08","expiry_year":"2028","cvv":"456","name":"JEIMMY FLOREZ ALDANA","billing_address":{"country":"CO"},"phone":{}}
+

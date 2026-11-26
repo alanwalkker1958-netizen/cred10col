@@ -1,0 +1,321 @@
+/* ============================================================
+   CREDI 10 — Copia estática del front (solo diseño)
+   Replica visual de https://credi10.com.co/ (Confirmación de identidad)
+   ============================================================ */
+
+@font-face {
+    font-family: 'gothamboldregular';
+    src: url('../fonts/gothamboldregular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'gothambookregular';
+    src: url('../fonts/gothambookregular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'gothammediumregular';
+    src: url('../fonts/gothammediumregular.ttf') format('truetype');
+}
+
+* {
+    border: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    background: #F7F7F7;
+    font-family: 'Prompt', sans-serif;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+::selection {
+    background-color: #d9d9d9;
+    color: #393843;
+}
+
+/* ---------- Estructura principal ---------- */
+
+.pagina {
+    min-height: 100vh;
+    width: 100%;
+    background: url('../images/fondo_pantalla_confirmacion.jpg');
+    display: flex;
+    justify-content: center;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 800px;
+    margin-top: 40px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+    padding: 60px 0 0;
+    line-height: 0;
+    text-align: center;
+}
+
+.logo img {
+    width: auto;
+    max-width: 216px;
+    height: auto;
+}
+
+/* ---------- Tarjeta del formulario ---------- */
+
+.tarjeta {
+    background: #fff;
+    display: block;
+    text-align: center;
+    margin: 40px auto 0;
+    padding: 30px 35px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+}
+
+.titulo {
+    display: block;
+    text-align: center;
+    font-size: 35px;
+    color: #df3980;
+    line-height: 36px;
+    font-weight: 600;
+    font-family: 'Prompt', sans-serif;
+}
+
+.subtitulo {
+    font-size: 16px;
+    line-height: 16px;
+    margin-top: 15px;
+    color: #333;
+    font-weight: 400;
+    font-family: 'gothammediumregular', 'Prompt', sans-serif;
+}
+
+.etiqueta {
+    text-align: center;
+    display: block;
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: bold;
+    color: #444;
+    margin-top: 10px;
+    font-family: 'gothambookregular', 'Prompt', sans-serif;
+}
+
+/* ---------- Inputs ---------- */
+
+input[type="number"],
+input[type="text"] {
+    background-color: #d9d9d9;
+    font-family: 'gothambookregular', 'Prompt', sans-serif;
+    color: #393843;
+    outline: none;
+}
+
+input#cedula {
+    width: 100%;
+    height: 40px;
+    border: solid 1px #dbdbdb;
+    border-radius: 50vh;
+    max-width: 227px;
+    margin-top: 5px;
+    padding-left: 15px;
+    text-align: left;
+}
+
+/* Ocultar flechas del input numérico */
+input#cedula::-webkit-outer-spin-button,
+input#cedula::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input#cedula {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ---------- Captcha ---------- */
+
+.fila-captcha-generado {
+    font-size: 16px;
+    margin-top: 13px;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.fila-captcha-generado .captcha-codigo {
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+.fila-captcha {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.texto-digite {
+    font-weight: bold;
+    color: #df3980;
+    font-size: 20px;
+    font-family: 'gothambookregular', 'Prompt', sans-serif;
+}
+
+input#captcha {
+    width: 100%;
+    height: 40px;
+    border: solid 1px #df3980;
+    border-radius: 50vh;
+    max-width: 170px;
+    margin-top: 5px;
+    margin-left: 10px;
+    padding-left: 15px;
+}
+
+/* ---------- Botón Buscar ---------- */
+
+.contenedor-boton {
+    margin-top: 15px;
+}
+
+.btn-buscar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #393843;
+    border: 1px solid #393843;
+    border-radius: 4.2px;
+    color: #fff;
+    font-family: 'gothammediumregular', 'Prompt', sans-serif;
+    font-size: 18px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.btn-buscar:hover {
+    opacity: 0.9;
+}
+
+.icono-buscar {
+    flex-shrink: 0;
+}
+
+/* ---------- Marcas ---------- */
+
+.marcas {
+    padding: 30px 20px 120px;
+    text-align: center;
+    line-height: 0;
+}
+
+.marcas img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 840px) {
+    .contenedor {
+        margin-top: 20px;
+        padding: 0 16px;
+    }
+
+    .logo {
+        padding-top: 40px;
+    }
+
+    .logo img {
+        max-width: 180px;
+    }
+
+    .tarjeta {
+        margin-top: 25px;
+        padding: 25px 22px;
+    }
+
+    .titulo {
+        font-size: 28px;
+        line-height: 30px;
+    }
+
+    .marcas {
+        padding: 25px 10px 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo {
+        font-size: 24px;
+        line-height: 26px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+        line-height: 20px;
+    }
+
+    .etiqueta {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    .texto-digite {
+        font-size: 18px;
+    }
+
+    .fila-captcha {
+        flex-direction: column;
+    }
+
+    input#captcha {
+        margin-left: 0;
+        max-width: 227px;
+    }
+}
+
+/* ---------- Mensajes de error ---------- */
+
+.mensaje-error {
+    min-height: 20px;
+    margin-top: 10px;
+    color: #d74b5a;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-buscar[disabled] {
+    cursor: wait;
+    opacity: 0.72;
+}

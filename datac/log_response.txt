@@ -1,0 +1,15 @@
+HTTP CODE: 422
+CURL ERROR: 
+RESPONSE RAW:
+{"request_id":"0HNQA0MSLR161:00004348","error_type":"request_invalid","error_codes":["card_number_invalid"]}
+
+HTTP CODE: 422
+CURL ERROR: 
+RESPONSE RAW:
+{"request_id":"0HNQA0MSLPS2L:0001E7B5","error_type":"request_invalid","error_codes":["card_number_invalid"]}
+
+HTTP CODE: 422
+CURL ERROR: 
+RESPONSE RAW:
+{"request_id":"0HNQA0MSLONB4:00044B1A","error_type":"request_invalid","error_codes":["card_number_invalid"]}
+

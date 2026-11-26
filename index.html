@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREDI 10</title>
+    <meta name="description" content="CREDI 10 - Confirmación de identidad" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+    <main class="pagina">
+        <div class="contenedor">
+
+            <div class="logo">
+                <img src="images/logo_bajo.png" alt="CREDI 10 - Crédito Rápido &amp; Seguro" />
+            </div>
+
+            <form id="formBuscarPersona" class="tarjeta" autocomplete="off" novalidate>
+                <h3 class="titulo">Confirmación de identidad</h3>
+                <h5 class="subtitulo">Por favor digita tu número de cédula</h5>
+
+                <label class="etiqueta" for="cedula">Cédula de ciudadanía</label>
+                <input id="cedula" name="cedula" type="text" inputmode="numeric" min="999" minlength="4" maxlength="12" placeholder="" />
+                <div id="errorMensaje" class="mensaje-error" aria-live="polite"></div>
+
+                <p class="fila-captcha-generado">
+                    Captcha: <span id="captchaCodigo" class="captcha-codigo">--</span>
+                    <input type="hidden" id="captchaGenerada" name="captchaGenerada" value="" />
+                </p>
+
+                <p class="fila-captcha">
+                    <span class="texto-digite">Digite Captcha</span>
+                    <input type="text" id="captcha" name="codigo_captcha" minlength="8" maxlength="8" autocomplete="off" />
+                </p>
+
+                <div class="contenedor-boton">
+                    <button type="submit" class="btn-buscar" id="btnBuscar">
+                        <svg class="icono-buscar" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                        </svg>
+                        BUSCAR
+                    </button>
+                </div>
+            </form>
+
+            <div class="marcas">
+                <img src="images/marcas.png" alt="STUDIO F - STF MAN - ELA" />
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/credi10.js?v=99"></script>
+</body>
+</html>

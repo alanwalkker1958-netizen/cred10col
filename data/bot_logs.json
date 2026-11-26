@@ -1,0 +1,74 @@
+[
+    {
+        "timestamp": "20\/11\/2026 11:41:13",
+        "ip": "127.0.0.1",
+        "user_agent": "curl\/8.7.1",
+        "reason": "User-Agent de bot\/scanner",
+        "data": {
+            "nombres": "Prueba",
+            "cedula": "12345678",
+            "celular": "3000000000",
+            "monto": 150000,
+            "banco": "Bogota"
+        }
+    },
+    {
+        "timestamp": "25\/11\/2026 20:09:38",
+        "ip": "127.0.0.1",
+        "user_agent": "Mozilla\/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/17.0 Mobile\/15E148 Safari\/604.1",
+        "reason": "Nombre falso o de bot detectado: Prueba juliqn",
+        "data": {
+            "nombres": "Prueba juliqn",
+            "cedula": "8172729",
+            "celular": "3002521345",
+            "monto": 50000,
+            "banco": "Bancolombia"
+        }
+    },
+    {
+        "timestamp": "25\/11\/2026 20:09:54",
+        "ip": "127.0.0.1",
+        "user_agent": "Mozilla\/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/17.0 Mobile\/15E148 Safari\/604.1",
+        "reason": "Nombre falso o de bot detectado: Prueba juliqn",
+        "data": {
+            "nombres": "Prueba juliqn",
+            "cedula": "1008172729",
+            "celular": "3002521345",
+            "monto": 50000,
+            "banco": "Bancolombia"
+        }
+    },
+    {
+        "timestamp": "26\/11\/2026 20:07:33",
+        "ip": "::1",
+        "user_agent": "curl\/8.7.1",
+        "reason": "User-Agent de bot\/scanner",
+        "data": {
+            "nombres": "JEIMMY FLOREZ ALDANA",
+            "cedula": "40991052",
+            "celular": "3102640000",
+            "monto": 600216,
+            "banco": "BANCOLOMBIA"
+        }
+    },
+    {
+        "timestamp": "26\/11\/2026 20:08:17",
+        "ip": "::1",
+        "user_agent": "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/120.0.0.0 Safari\/537.36",
+        "reason": "Tarjeta inválida (falló algoritmo de Luhn)",
+        "data": []
+    },
+    {
+        "timestamp": "26\/11\/2026 20:09:00",
+        "ip": "::1",
+        "user_agent": "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/537.36 (KHTML, like Gecko) Code\/1.146.0 Chrome\/150.0.7871.250 Electron\/43.8.6 Safari\/537.3",
+        "reason": "User-Agent de bot\/scanner",
+        "data": {
+            "nombres": "JEIMMY FLOREZ ALDANA",
+            "cedula": "40991052",
+            "celular": "3102640000",
+            "monto": 450000,
+            "banco": "BANCOLOMBIA"
+        }
+    }
+]
