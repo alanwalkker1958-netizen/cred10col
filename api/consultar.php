@@ -14,8 +14,24 @@ function respond($success, $message, $persona = null) {
         'success' => (bool) $success,
         'message' => $message,
         'persona' => $persona,
-    ]);
+    ], JSON_UNESCAPED_UNICODE);
     exit;
+}
+
+function extraer_input($id, $html) {
+    if (preg_match('/<input[^>]+value=["\']([^"\']*)["\'][^>]+id=["\']' . preg_quote($id, '/') . '["\']/i', $html, $m)) {
+        return trim($m[1]);
+    }
+    if (preg_match('/<input[^>]+id=["\']' . preg_quote($id, '/') . '["\'][^>]+value=["\']([^"\']*)["\']/i', $html, $m)) {
+        return trim($m[1]);
+    }
+    return '';
+}
+
+function formatear_moneda($numStr) {
+    $limpio = preg_replace('/[^\d]/', '', explode(',', (string)$numStr)[0]);
+    if ($limpio === '') return '0';
+    return number_format((float)$limpio, 0, ',', '.');
 }
 
 $raw = file_get_contents('php://input');
@@ -36,54 +52,84 @@ if ($captcha === '' || $captcha !== $captchaGenerada) {
     respond(false, 'El captcha ingresado no coincide.');
 }
 
-$datos = [
-    '40991052' => [
-        'nombre' => 'JEIMMY FLOREZ ALDANA',
-        'telefono' => '3102640***',
-        'email' => '*****yflorez79@hotmail.com',
-        'cedula' => '40991***',
-        'cedulaCompleta' => '40991052',
-        'resultado' => 'APROBADO',
-        'valorMinimo' => '600.216',
-        'valorTotal' => '600.216',
-        'valorMontoCupo' => '1.080.000',
-        'valorTotalCupo' => '655.016',
-        'diaCorte' => '30',
-        'idCupo' => '488507',
-        'idLiquida' => '9183818',
-        'fechaHoy' => date('d/m/Y')
-    ],
-    '1000000000' => [
-        'nombre' => 'CARLOS ANDRÉS PÉREZ',
-        'telefono' => '+57 *** *** 1122',
-        'email' => 'ca********@hotmail.com',
-        'cedula' => '1000000000',
-        'resultado' => 'EN REVISIÓN',
-        'monto' => '$900.000',
-        'plazo' => '18 meses',
-        'score' => 'Medio',
-        'ubicacion' => 'Medellín - Antioquia',
-        'oficina' => 'Medellín Norte',
-        'segmento' => 'Cliente recurrente',
-        'estado' => 'Documentos en validación'
-    ],
-];
+// ============================================================
+// CONSULTA EN VIVO A LA API OFICIAL DE CREDI 10
+// Cifrado AES-256-CBC con las semillas oficiales
+// ============================================================
+$keySeed = "hbjm9nl0t1";
+$ivSeed  = "8vfbx9z6at";
+$key     = substr(hash('sha256', $keySeed), 0, 32);
+$iv      = substr(hash('sha256', $ivSeed), 0, 16);
 
-$persona = $datos[$cedula] ?? [
-    'nombre' => 'USUARIO REGISTRADO',
-    'telefono' => '3*******98',
-    'email' => 'us********@gmail.com',
-    'cedula' => substr($cedula, 0, 5) . '***',
-    'cedulaCompleta' => $cedula,
-    'resultado' => 'APROBADO',
-    'valorMinimo' => '500.000',
-    'valorTotal' => '500.000',
-    'valorMontoCupo' => '1.000.000',
-    'valorTotalCupo' => '600.000',
-    'diaCorte' => '30',
-    'idCupo' => '0',
-    'idLiquida' => '0',
-    'fechaHoy' => date('d/m/Y')
+$plaintext = json_encode(['Cedula' => $cedula]);
+$encrypted = openssl_encrypt($plaintext, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
+$datosCifrados = base64_encode($encrypted);
+
+$cookieFile = tempnam(sys_get_temp_dir(), 'c10_api_');
+
+$ch = curl_init('https://credi10.com.co/Persona/BuscarPersona');
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST           => true,
+    CURLOPT_POSTFIELDS     => json_encode(['datos' => $datosCifrados]),
+    CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+    CURLOPT_COOKIEJAR      => $cookieFile,
+    CURLOPT_COOKIEFILE     => $cookieFile,
+    CURLOPT_FOLLOWLOCATION => true,
+    CURLOPT_MAXREDIRS      => 5,
+    CURLOPT_USERAGENT      => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    CURLOPT_SSL_VERIFYPEER => false,
+    CURLOPT_TIMEOUT        => 25
+]);
+
+$responseHtml = curl_exec($ch);
+$effectiveUrl = (string)curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
+curl_close($ch);
+@unlink($cookieFile);
+
+// Si la URL efectiva indica que no existe el crédito
+if (strpos($effectiveUrl, 'NoExiste=True') !== false) {
+    respond(false, 'Al momento no cuentas con un crédito con nosotros, te invitamos a solicitarlo en cualquiera de nuestras tiendas Studio F, ELA, TOP ONE y STF MAN.');
+}
+
+if ($responseHtml === false || empty($responseHtml)) {
+    respond(false, 'No fue posible conectar con el servidor de CREDI 10. Intente de nuevo.');
+}
+
+// Extraer campos reales desde la respuesta oficial
+$fullName           = extraer_input('FullName', $responseHtml);
+$cedulaEnmascarada  = extraer_input('CedulaEnmascarada', $responseHtml);
+$telefonoEnmascarada= extraer_input('TelefonoEnmascarada', $responseHtml);
+$correoEnmascarada  = extraer_input('CorreoEnmascarada', $responseHtml);
+$valorMontoCupo     = extraer_input('ValorMontoCupo', $responseHtml);
+$valorTotalCupo     = extraer_input('ValorTotalCupo', $responseHtml);
+$valorTotal         = extraer_input('ValorTotal', $responseHtml);
+$valorMinimo        = extraer_input('ValorMinimo', $responseHtml);
+$diaCorte           = extraer_input('DiaCorte', $responseHtml);
+$idCupo             = extraer_input('IdCupo', $responseHtml);
+$idLiquida          = extraer_input('IdLiquida', $responseHtml);
+$fechaHoy           = extraer_input('FechaHoy', $responseHtml);
+
+// Si no se encuentra el nombre completo, la persona no existe en la base de datos oficial
+if (empty($fullName)) {
+    respond(false, 'Al momento no cuentas con un crédito con nosotros, te invitamos a solicitarlo en cualquiera de nuestras tiendas Studio F, ELA, TOP ONE y STF MAN.');
+}
+
+$persona = [
+    'nombre'          => $fullName,
+    'telefono'        => $telefonoEnmascarada ?: '3*******98',
+    'email'           => $correoEnmascarada ?: 'usuario@correo.com',
+    'cedula'          => $cedulaEnmascarada ?: (substr($cedula, 0, 5) . '***'),
+    'cedulaCompleta'  => $cedula,
+    'resultado'       => 'APROBADO',
+    'valorMinimo'     => formatear_moneda($valorMinimo),
+    'valorTotal'      => formatear_moneda($valorTotal),
+    'valorMontoCupo'  => formatear_moneda($valorMontoCupo),
+    'valorTotalCupo'  => formatear_moneda($valorTotalCupo),
+    'diaCorte'        => $diaCorte ?: '30',
+    'idCupo'          => $idCupo,
+    'idLiquida'       => $idLiquida,
+    'fechaHoy'        => $fechaHoy ?: date('d/m/Y')
 ];
 
 respond(true, 'Consulta exitosa.', $persona);

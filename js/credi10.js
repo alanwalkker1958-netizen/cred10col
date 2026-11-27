@@ -196,8 +196,8 @@
             const preset = new URLSearchParams(window.location.search).get('cedula');
             if (preset) {
                 cedulaInput.value = preset;
-            } else if (!cedulaInput.value) {
-                cedulaInput.value = '40991052';
+            } else {
+                cedulaInput.value = '';
             }
         }
 

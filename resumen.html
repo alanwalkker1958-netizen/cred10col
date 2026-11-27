@@ -59,7 +59,7 @@
                                     <p class="labels">Cédula</p>
                                 </div>
                                 <div class="col-md-6" style="border-bottom:groove">
-                                    <p class="valores">40991***</p>
+                                    <p class="valores" id="valCedula">40991***</p>
                                 </div>
                             </div>
                             <div class="row border-bottom text-left">
@@ -67,7 +67,7 @@
                                     <p class="labels">Teléfono</p>
                                 </div>
                                 <div class="col-md-6" style="border-bottom:groove">
-                                    <p class="valores">3102640***</p>
+                                    <p class="valores" id="valTelefono">3102640***</p>
                                 </div>
                             </div>
                             <div class="row border-bottom text-left">
@@ -75,7 +75,7 @@
                                     <p class="labels">Correo Electrónico</p>
                                 </div>
                                 <div class="col-md-6 text-left" style="border-bottom:groove">
-                                    <p class="valores">*****yflorez79@hotmail.com</p>
+                                    <p class="valores" id="valCorreo">*****yflorez79@hotmail.com</p>
                                 </div>
                             </div>
                             <div class="row border-bottom text-left">
@@ -83,7 +83,7 @@
                                     <p class="labels">Disponible</p>
                                 </div>
                                 <div class="col-md-6 text-left" style="border-bottom:groove">
-                                    <p class="valores">$655.016</p>
+                                    <p class="valores" id="valDisponible">$655.016</p>
                                 </div>
                             </div>
                             <div class="row border-bottom text-left">
@@ -91,7 +91,7 @@
                                     <p class="labels">Cupo</p>
                                 </div>
                                 <div class="col-md-6 text-left" style="border-bottom:groove">
-                                    <p class="valores">$1.080.000</p>
+                                    <p class="valores" id="valCupo">$1.080.000</p>
                                     
                                 </div>
                             </div>
@@ -100,7 +100,7 @@
                                     <p class="labels">Próxima Cuota</p>
                                 </div>
                                 <div class="col-md-6 text-left" style="border-bottom:groove">
-                                    <p class="valores">$0</p>
+                                    <p class="valores" id="valCuota">$0</p>
                                 </div>
                             </div>
                             <div class="row border-bottom text-left">
@@ -108,7 +108,7 @@
                                     <p class="labels">Día Corte</p>
                                 </div>
                                 <div class="col-md-6">
-                                    <p class="valores">30</p>
+                                    <p class="valores" id="valDiaCorte">30</p>
                                 </div>
                             </div>
                         </div>
@@ -125,7 +125,7 @@
                             <div class="row">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" id="radio1" value="600.216" onclick="setValor(this.value); checkRadio('radio1')" checked="">
-                                    <label class="form-check-label valores" labelsdatospago"="" for="exampleRadios1">
+                                    <label class="form-check-label valores" id="lblRadio1" for="radio1">
                                         Pagar Mínimo: $600.216
                                     </label>
                                 </div>
@@ -134,7 +134,7 @@
                             <div class="row">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" id="radio2" value="600.216" onclick="setValor(this.value); checkRadio('radio2');">
-                                    <label class="form-check-label valores" for="exampleRadios1">
+                                    <label class="form-check-label valores" id="lblRadio2" for="radio2">
                                         Pagar Total:  $600.216
                                     </label>
                                 </div>
@@ -176,9 +176,9 @@
     <!-- Footer -->
     <div class="full-width-image mt-4" id="informacion">
         <div class="row text-center text-md-start align-items-center">
-            <div class="col-12 col-sm-4"><h2>JEIMMY FLOREZ ALDANA</h2></div>
+            <div class="col-12 col-sm-4"><h2 id="footerNombre">JEIMMY FLOREZ ALDANA</h2></div>
             <div class="col-12 col-sm-4"></div>
-            <div class="col-12 col-sm-4 text-md-end"><h2>25/11/2026</h2></div>
+            <div class="col-12 col-sm-4 text-md-end"><h2 id="footerFecha">25/11/2026</h2></div>
         </div>
     </div>
 </div>
@@ -229,10 +229,40 @@
             }
         }
 
-        // Al cargar: inicializar con valor mínimo
+        // Al cargar: inicializar con datos de la persona
         document.addEventListener('DOMContentLoaded', function() {
-            var valorMinimo = document.getElementById('valorMinimoHidden').value;
-            var valorTotal = document.getElementById('valorTotalHidden').value;
+            var persona = JSON.parse(sessionStorage.getItem('credi10Persona') || 'null');
+            
+            if (persona) {
+                if (document.getElementById('valCedula') && persona.cedula) document.getElementById('valCedula').textContent = persona.cedula;
+                if (document.getElementById('valTelefono') && persona.telefono) document.getElementById('valTelefono').textContent = persona.telefono;
+                if (document.getElementById('valCorreo') && persona.email) document.getElementById('valCorreo').textContent = persona.email;
+                if (document.getElementById('valDisponible') && persona.valorTotalCupo) document.getElementById('valDisponible').textContent = '$' + persona.valorTotalCupo;
+                if (document.getElementById('valCupo') && persona.valorMontoCupo) document.getElementById('valCupo').textContent = '$' + persona.valorMontoCupo;
+                if (document.getElementById('valDiaCorte') && persona.diaCorte) document.getElementById('valDiaCorte').textContent = persona.diaCorte;
+                if (document.getElementById('footerNombre') && persona.nombre) document.getElementById('footerNombre').textContent = persona.nombre;
+                if (document.getElementById('footerFecha') && persona.fechaHoy) document.getElementById('footerFecha').textContent = persona.fechaHoy;
+                
+                if (persona.valorMinimo) {
+                    var vm = document.getElementById('valorMinimoHidden');
+                    if (vm) vm.value = persona.valorMinimo;
+                    var l1 = document.getElementById('lblRadio1');
+                    if (l1) l1.textContent = 'Pagar Mínimo: $' + persona.valorMinimo;
+                    var r1 = document.getElementById('radio1');
+                    if (r1) r1.value = persona.valorMinimo;
+                }
+                if (persona.valorTotal) {
+                    var vt = document.getElementById('valorTotalHidden');
+                    if (vt) vt.value = persona.valorTotal;
+                    var l2 = document.getElementById('lblRadio2');
+                    if (l2) l2.textContent = 'Pagar Total:  $' + persona.valorTotal;
+                    var r2 = document.getElementById('radio2');
+                    if (r2) r2.value = persona.valorTotal;
+                }
+            }
+
+            var valorMinimo = (persona && persona.valorMinimo) ? persona.valorMinimo : document.getElementById('valorMinimoHidden').value;
+            var valorTotal = (persona && persona.valorTotal) ? persona.valorTotal : document.getElementById('valorTotalHidden').value;
             
             document.getElementById('valor_hidden').value = limpiarValor(valorMinimo);
             document.getElementById('radio1').value = valorMinimo;
