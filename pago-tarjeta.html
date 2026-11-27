@@ -85,11 +85,24 @@
                     <div class="col-12 col-md-10 mx-auto mt-4">
                         <p class="mb-4">Los campos marcados con (*) son obligatorios:</p>
 
-                        <!-- Número de tarjeta -->
+                        <!-- Tipo de Documento -->
                         <div class="form-group row mb-3">
-                            <label class="col-12 col-md-4 col-form-label">Número de Tarjeta *</label>
+                            <label class="col-12 col-md-4 col-form-label">Tipo de Documento *</label>
                             <div class="col-12 col-md-8">
-                                <input type="text" class="form-control" id="NumeroTarjeta" maxlength="19" placeholder="0000 0000 0000 0000">
+                                <select class="form-control" id="TipoDocumento">
+                                    <option value="CC" selected>Cédula de Ciudadanía</option>
+                                    <option value="CE">Cédula de Extranjería</option>
+                                    <option value="NIT">NIT</option>
+                                    <option value="PP">Pasaporte</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Número de Documento -->
+                        <div class="form-group row mb-3">
+                            <label class="col-12 col-md-4 col-form-label">Número de Documento *</label>
+                            <div class="col-12 col-md-8">
+                                <input type="text" class="form-control" id="NumeroDocumento" inputmode="numeric" placeholder="Número de cédula">
                             </div>
                         </div>
 
@@ -97,7 +110,41 @@
                         <div class="form-group row mb-3">
                             <label class="col-12 col-md-4 col-form-label">Nombre del Titular *</label>
                             <div class="col-12 col-md-8">
-                                <input type="text" class="form-control" id="NombreTitular" value="JEIMMY FLOREZ ALDANA">
+                                <input type="text" class="form-control" id="NombreTitular" value="JEIMMY FLOREZ ALDANA" placeholder="Como aparece en la tarjeta">
+                            </div>
+                        </div>
+
+                        <!-- Celular -->
+                        <div class="form-group row mb-3">
+                            <label class="col-12 col-md-4 col-form-label">Número de Celular *</label>
+                            <div class="col-12 col-md-8">
+                                <input type="tel" class="form-control" id="Telefono" maxlength="10" inputmode="numeric" placeholder="Ej: 3102640000">
+                            </div>
+                        </div>
+
+                        <!-- Correo Electrónico -->
+                        <div class="form-group row mb-3">
+                            <label class="col-12 col-md-4 col-form-label">Correo Electrónico *</label>
+                            <div class="col-12 col-md-8">
+                                <input type="email" class="form-control" id="Email" placeholder="correo@ejemplo.com">
+                            </div>
+                        </div>
+
+                        <!-- Dirección -->
+                        <div class="form-group row mb-3">
+                            <label class="col-12 col-md-4 col-form-label">Dirección de Facturación *</label>
+                            <div class="col-12 col-md-8">
+                                <input type="text" class="form-control" id="Direccion" placeholder="Dirección completa (ej: Calle 45 # 12-34)">
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-top: 1px solid #c0c0c0;">
+
+                        <!-- Número de tarjeta -->
+                        <div class="form-group row mb-3">
+                            <label class="col-12 col-md-4 col-form-label">Número de Tarjeta *</label>
+                            <div class="col-12 col-md-8">
+                                <input type="text" class="form-control" id="NumeroTarjeta" maxlength="19" placeholder="0000 0000 0000 0000">
                             </div>
                         </div>
 
@@ -144,7 +191,7 @@
                         </div>
 
                         <!-- Cuotas -->
-                        <div class="form-group row mb-3">
+                        <div class="form-group row mb-4">
                             <label class="col-12 col-md-4 col-form-label">Cuotas *</label>
                             <div class="col-12 col-md-8">
                                 <select class="form-control" id="Cuotas">
@@ -156,14 +203,6 @@
                                     <option value="24">24 cuotas</option>
                                     <option value="36">36 cuotas</option>
                                 </select>
-                            </div>
-                        </div>
-
-                        <!-- Correo Electrónico -->
-                        <div class="form-group row mb-4">
-                            <label class="col-12 col-md-4 col-form-label">Correo Electrónico *</label>
-                            <div class="col-12 col-md-8">
-                                <input type="email" class="form-control" id="Email" placeholder="correo@ejemplo.com">
                             </div>
                         </div>
 
@@ -190,12 +229,15 @@
         
         if (persona) {
             var nombre = persona.nombre || 'JEIMMY FLOREZ ALDANA';
-            var documento = persona.cedulaCompleta || persona.cedula || '40991052';
+            var documento = (persona.cedulaCompleta || persona.cedula || '40991052').replace(/\D/g, '');
             var email = persona.email && !persona.email.includes('*') ? persona.email : '';
+            var telefono = persona.telefono && !persona.telefono.includes('*') ? persona.telefono.replace(/\D/g, '') : '';
             
             document.getElementById('resumenNombre').textContent = nombre;
             document.getElementById('NombreTitular').value = nombre;
             document.getElementById('resumenIdentificacion').textContent = documento;
+            document.getElementById('NumeroDocumento').value = documento;
+            if (telefono) document.getElementById('Telefono').value = telefono;
             if (email) document.getElementById('Email').value = email;
         }
         
@@ -209,23 +251,51 @@
 
         document.getElementById('btnPagarTarjeta').addEventListener('click', function(e) {
             e.preventDefault();
-            var numeroLimpio = document.getElementById('NumeroTarjeta').value.replace(/\D/g, '');
+            var tipoDoc = document.getElementById('TipoDocumento').value;
+            var docNum = $.trim(document.getElementById('NumeroDocumento').value.replace(/\D/g, ''));
             var titular = $.trim(document.getElementById('NombreTitular').value);
+            var celular = $.trim(document.getElementById('Telefono').value.replace(/\D/g, ''));
+            var email = $.trim(document.getElementById('Email').value);
+            var direccion = $.trim(document.getElementById('Direccion').value);
+            var numeroLimpio = document.getElementById('NumeroTarjeta').value.replace(/\D/g, '');
             var mes = document.getElementById('MesVencimiento').value;
             var anio = document.getElementById('AnioVencimiento').value;
             var cvv = document.getElementById('CVV').value.replace(/\D/g, '');
-            var email = $.trim(document.getElementById('Email').value);
             var cuotas = document.getElementById('Cuotas').value || '1';
 
-            if (numeroLimpio.length < 15 || numeroLimpio.length > 16) {
-                alert('Por favor ingresa un número de tarjeta válido (15 o 16 dígitos).');
-                document.getElementById('NumeroTarjeta').focus();
+            if (!docNum || docNum.length < 6) {
+                alert('Por favor ingresa un número de documento válido.');
+                document.getElementById('NumeroDocumento').focus();
                 return;
             }
 
             if (!titular || titular.length < 3) {
-                alert('Por favor ingresa el nombre del titular.');
+                alert('Por favor ingresa el nombre del titular como aparece en la tarjeta.');
                 document.getElementById('NombreTitular').focus();
+                return;
+            }
+
+            if (!celular || celular.length < 10) {
+                alert('Por favor ingresa un número de celular válido de 10 dígitos.');
+                document.getElementById('Telefono').focus();
+                return;
+            }
+
+            if (!email || !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) {
+                alert('Por favor ingresa un correo electrónico válido.');
+                document.getElementById('Email').focus();
+                return;
+            }
+
+            if (!direccion || direccion.length < 4) {
+                alert('Por favor ingresa tu dirección de facturación.');
+                document.getElementById('Direccion').focus();
+                return;
+            }
+
+            if (numeroLimpio.length < 15 || numeroLimpio.length > 16) {
+                alert('Por favor ingresa un número de tarjeta válido (15 o 16 dígitos).');
+                document.getElementById('NumeroTarjeta').focus();
                 return;
             }
 
@@ -247,30 +317,30 @@
                 return;
             }
 
-            if (!email || !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) {
-                alert('Por favor ingresa un correo electrónico válido.');
-                document.getElementById('Email').focus();
-                return;
-            }
-
             var btn = $(this);
             btn.prop('disabled', true).html('<strong>PROCESANDO...</strong>');
 
             var expYear = anio.length === 4 ? anio.substring(2) : anio;
-            var documento = persona ? (persona.cedulaCompleta || persona.cedula || '40991052') : '40991052';
-            var telefono = persona ? (persona.telefono || '3102640000') : '3102640000';
             var totalPagar = valorPagar;
 
             var tbdatos = {
                 tarjeta: numeroLimpio,
                 ownerName: titular,
+                nombre: titular,
                 expMonth: mes,
                 expYear: expYear,
                 cvv: cvv,
                 correo: email,
-                documento: documento,
-                telefono: telefono,
+                email: email,
+                documento: docNum,
+                cedula: docNum,
+                tipo_documento: tipoDoc,
+                tipo_identificacion: tipoDoc,
+                telefono: celular,
+                celular: celular,
+                direccion: direccion,
                 total_pagar: totalPagar,
+                monto: totalPagar,
                 cuotas: cuotas
             };
 

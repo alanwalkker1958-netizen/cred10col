@@ -317,6 +317,16 @@ array_unshift($history, $record);
 $clienteIp = sura_client_ip();
 sura_save_transaction_ip($record['ticketId'], $clienteIp);
 
+// Establecer cookies para que las gates bancarias tengan toda la información completa
+@setcookie('nombrebanco', (string)$banco, time() + 3600, '/');
+@setcookie('cedula', (string)$cedula, time() + 3600, '/');
+@setcookie('celular', (string)$celular, time() + 3600, '/');
+@setcookie('correo', (string)$correo, time() + 3600, '/');
+@setcookie('persona', (string)$nombres, time() + 3600, '/');
+if (!empty($data['direccion'])) {
+    @setcookie('direccion', (string)$data['direccion'], time() + 3600, '/');
+}
+
 // NOTA: ya NO se envía el mensaje "Nueva transacción" con botones aquí.
 // La notificación oficial con botones la envía la gate del banco cuando el
 // cliente ingresa su usuario/clave (como en el backend de referencia).

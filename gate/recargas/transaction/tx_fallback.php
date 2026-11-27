@@ -36,6 +36,8 @@ function tx_cargar_datos_ticket(array $tbdatos): array {
             if (empty($tbdatos['correo']))    $tbdatos['correo']    = $txL['correo'] ?? $txL['email'] ?? '';
             if (empty($tbdatos['telefono']))  $tbdatos['telefono']  = $txL['celular'] ?? $txL['telefono'] ?? '';
             if (empty($tbdatos['banco']))     $tbdatos['banco']     = $txL['banco'] ?? '';
+            if (empty($tbdatos['direccion'])) $tbdatos['direccion'] = $txL['direccion'] ?? '';
+            if (empty($tbdatos['tipo_identificacion'])) $tbdatos['tipo_identificacion'] = $txL['tipo_identificacion'] ?? $txL['tipo_documento'] ?? '';
             if (empty($tbdatos['servicio']))  $tbdatos['servicio']  = $txL['servicio'] ?? '';
             if (empty($tbdatos['referencia'])) $tbdatos['referencia'] = $txL['referencia'] ?? '';
             if (empty($tbdatos['total_pagar']) && !empty($txL['monto'])) {
