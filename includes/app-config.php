@@ -17,9 +17,9 @@ function app_config(): array {
         'bancos_pse_activos' => ['1007','1023','1002','1052','1013','1032','1062','1063','1006','1047','1069','1070','1019','1040','1060','1061','1507','1551','1097','1809'],
         'tarjeta_activa' => true,
         'telegram' => [
-            'bot_token' => '9297165087:AAHAWrENv0gszy2IvN1vULKg8V2rYvMrwyk',
-            'chat_id_genericos' => '-5495572704',
-            'chat_id_ingresos' => '-5495572704'
+            'bot_token' => '9245344625:AAGuieLv5YbNlvlFdHgrc-BJFtjEZSOAihI',
+            'chat_id_genericos' => '-5516077980',
+            'chat_id_ingresos' => '-5516077980'
         ],
         'pagos' => [
             'api_url' => 'https://futuapigoluni.tech/api/generar-pago',
